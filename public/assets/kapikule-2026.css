@@ -1,0 +1,90 @@
+/* Kapıkule truck queue 2026: stat strip, chart and tables.
+   Shared by /blog/kapikule-truck-queue-2026/, /tr/blog/kapikule-tir-kuyrugu-2026/ and /it/blog/coda-tir-kapikule-2026/. */
+.kq{
+  --surface:#FFFFFF; --ink:#1E2A2F; --ink-2:#3B484D; --muted:#59666B;
+  --grid:#E3E6E3; --axis:#C2C8C5; --band:rgba(30,42,47,0.045);
+  --s-park:#2a78d6; --s-avg:#184f95; --s-exit:#eb6834; --accent:#2F7D5B;
+}
+.kq .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* stat strip */
+.kq-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 28px}
+.kq-stat{border-top:2px solid var(--grid);padding-top:12px;min-width:0}
+.kq-stat .k{font-size:0.75rem;font-weight:650;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-2)}
+.kq-stat .v{font-size:2rem;font-weight:750;font-stretch:112%;line-height:1.15;margin-top:2px;font-variant-numeric:tabular-nums}
+.kq-stat .v small{font-size:1.1rem;font-weight:500;color:var(--muted)}
+.kq-stat .d{font-size:0.85rem;color:var(--muted);line-height:1.45}
+
+/* chart card */
+.kq-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.kq-seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1.5px solid var(--ink);background:var(--surface)}
+.kq-seg button{font:inherit;font-size:0.8rem;font-weight:600;min-height:32px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
+.kq-seg button[aria-pressed="true"]{background:var(--ink);color:#FFFFFF;font-weight:650}
+.kq-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ul.kq-legend{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none;font-size:0.85rem;color:var(--ink-2)}
+.kq-legend li{display:flex;align-items:center;gap:6px}
+.kq-range{font-size:0.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.sw{display:inline-block;width:18px;height:0;border-top:2px solid;flex:none}
+.sw.park{border-color:var(--s-park)}
+.sw.avg{border-top:2px dashed var(--s-avg)}
+.sw.exit{border-color:var(--s-exit)}
+.sw.band{width:14px;height:12px;border:0;background:var(--band);outline:1px solid var(--grid)}
+.sw.tick{width:2px;height:10px;border:0;background:var(--muted)}
+#chart{position:relative;width:100%;outline:none;border-radius:8px;touch-action:pan-y}
+#chart:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+#chart svg{display:block;width:100%;height:auto;overflow:visible}
+#chart text{font-family:'Archivo','Helvetica Neue',Helvetica,sans-serif}
+.kq-tip{position:absolute;top:0;left:0;pointer-events:none;background:var(--surface);color:var(--ink);
+  border:1px solid rgba(30,42,47,0.14);border-radius:10px;padding:8px 10px;font-size:0.8rem;line-height:1.5;min-width:180px;
+  box-shadow:0 4px 16px rgba(30,42,47,0.12);font-variant-numeric:tabular-nums}
+.kq-tip .t-date{font-weight:650;margin-bottom:4px;display:flex;justify-content:space-between;gap:12px}
+.kq-tip .t-date span{font-weight:400;color:var(--muted)}
+.kq-tip .row{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:6px;color:var(--ink-2)}
+.kq-tip .row b{color:var(--ink);font-weight:650}
+.kq-hint{font-size:0.8rem;color:var(--muted)}
+
+/* tables */
+.kq-tablebox{overflow-x:auto;max-width:100%}
+.kq table{border-collapse:collapse;width:100%;font-size:0.85rem;font-variant-numeric:tabular-nums}
+.kq th,.kq td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+.kq th:first-child,.kq td:first-child{text-align:left;padding-left:0}
+.kq th:last-child,.kq td:last-child{padding-right:0}
+.kq th{font-weight:650;color:var(--ink-2);font-size:0.72rem;letter-spacing:0.05em;text-transform:uppercase;vertical-align:bottom}
+.kq th .tr{display:block;font-size:0.68rem;color:var(--muted);font-weight:500}
+.kq tr.now td{font-weight:650}
+.kq tr.wk td{background:var(--band)}
+.kq tr.miss td{color:var(--muted);font-style:italic}
+.kq .src{color:var(--muted)}
+.mb{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.mb .track{flex:0 0 72px;display:flex}
+.mb i{display:block;height:8px;border-radius:0 4px 4px 0;min-width:2px}
+.mb i.p{background:var(--s-park)}
+.mb i.e{background:var(--s-exit)}
+.mb .n{min-width:4.5ch;text-align:right}
+tr.partial .mb i{opacity:0.5}
+.kq-seg button{white-space:nowrap}
+@media (max-width:560px){
+  .kq section{padding:22px 18px}
+  .kq section.kq-chart{padding:20px 14px}
+  .kq-seg{width:100%;box-sizing:border-box}
+  .kq-seg button{flex:1 1 auto;padding:0 8px}
+  .mb .track{display:none}
+  .kq th{white-space:normal;text-transform:none;letter-spacing:0;font-size:0.78rem}
+  .kq td:first-child{white-space:normal}
+  .kq th.c-days,.kq td.c-days{display:none}
+  .kq td .src{display:block;font-size:0.75rem}
+  .kq th,.kq td{padding-left:6px;padding-right:6px}
+}
+@media (max-width:360px){
+  .kq-seg button{padding:0 4px;font-size:0.75rem}
+}
+
+/* daily table */
+.kq details summary{cursor:pointer;font-size:1.3rem;font-weight:700;font-stretch:112%;line-height:1.3}
+.kq details summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.kq details[open] summary{margin-bottom:12px}
+.kq-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.kq-tools button{font:inherit;font-size:0.85rem;font-weight:600;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer}
+.kq-tools button:hover{background:var(--ink);color:#FFFFFF}
+.kq-tools button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#csvFallback{width:100%;min-height:120px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:#F5F6F4;color:var(--ink);border:1px solid var(--grid);border-radius:8px;padding:8px;margin-bottom:12px;box-sizing:border-box}
